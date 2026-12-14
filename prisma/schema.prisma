@@ -11,3 +11,25 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+enum AllergiTypes{
+  None
+  Lactose
+  Gluten
+}
+
+model Product {
+  id Int @id @default(autoincrement())
+  name String
+  saleStart DateTime
+  price Int
+  category Category @relation(fields: [categoryId], references: [id])
+  categoryId Int
+  allergy AllergiTypes
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+  name String
+  products Product[]
+}
